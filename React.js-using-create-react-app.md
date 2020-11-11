@@ -148,6 +148,62 @@ return this.props.todos.map((todo) => (
 - generate a component with rce tab inside your file
 - it creates the structure for the component
 
+## Todo.js
 
+- import the TodoItem
+- replace the <h3> with because we want the todo item to be displayed:
+```
+import TodoItem from './TodoItem';
+...
+<TodoItem todo={ todo } />
+```
+
+## TodoItem.js
+
+- pass the prop in a <p> inside the <div>
+```
+<p>{ this.pros.todo.title }</p>
+```
+- in the console, you will see a warning that says there needs to be a key 
+- so we need to pass this key 
+
+## Todo.js
+
+- pass the key like so:
+
+```
+<TodoItem key={ todo.id } todo={ todo } />
+```
+### Props
+
+- the Todo Component has a props of todos
+- we need to pass that as a PropType
+- for this, we need to add the following line:
+```
+import PropTypes from 'prop-types';
+```
+- and it needs to be defined and required, so outside of the class and above export:
+```
+Todos.propTypes = {
+  todos: PropTypes.array.isRequired
+}
+```
+- name of class .propTypes which will be an array of objects of props
+- we have the prop todos that is an array of objects and it has to be required
+
+## TodoItem.js
+
+- the TodoItem also has a prop of todo
+- import the PropTypes and require:
+```
+import PropTypes from 'prop-types';
+...
+TodoItem.propTypes = {
+  todo: PropTypes.object.isRequired
+}
+```
+- here, todo is not an array, it is a single object
+
+### Styling
 
 
