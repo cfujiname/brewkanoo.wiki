@@ -208,4 +208,38 @@ TodoItem.propTypes = {
 
 ### Styling
 
+- you can use jsx single line styling like so:
+```
+<div style={{ backgroundColor: '#ffffff' }}>
+```
+- OR set the styling as a const like so:
+```
+<div style={ itemStyle }>
+...
+// before export
+const itemStyle = {
+  backgroundColor: '#ffffff'
+}
+```
+- HOWEVER, to be able to change the background color depending on the status of the todo, we need to pass a function:
+```
+<div style={ this.getStyle() }>
+// delete the const itemStyle
+```
+- and add the function before the render():
+```
+getStyle = () => {
+  return {
+    backgroundColor: '#ffffff',
+    padding: '10px',
+    borderBottom: '1px #ccc dotted',
+    textDecoration: this.props.completed ? 'line-through' : 'none'
+  }
+}
+```
+- if this prop is completed (set to true), line-through the todo, otherwise, don't change the todo
+- now we can add a checkbox to each todo
+```
+
+```
 
