@@ -70,8 +70,8 @@ ReactDOM.render(<App />, document.getElementById('root'));
 - inside the components folder, create a file that is the name of the component you want to work on, ex: Todos.js (capilatised as per convention)
 - copy and paste what is inside App.js and delete unnecessary lines like import App.css
 - change the name of the class to the same name of the file as well as the export
-- change the <h1> to the name of the component
-- delete className in the div and leave as a plain <div>
+- change the h1 to the name of the component
+- delete className in the div and leave as a plain div
 - back to App.js, import the component you created like so, underneath the import React:
 ```
 import Todos from './components/Todos';
