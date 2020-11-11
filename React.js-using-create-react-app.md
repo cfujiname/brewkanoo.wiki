@@ -59,8 +59,8 @@ ReactDOM.render(<App />, document.getElementById('root'));
 -- index.css and where it is importing
 -- logo.svg and where it is importing
 -> App.js
-- to customize, keep the the main <div> and delete what is inside it
-- create a <h1> and insert the name of your app
+- to customize, keep the main div and delete what is inside it
+- create a h1 and insert the name of your app
 -> App.css
 - you can customize your css here
 
