@@ -33,24 +33,24 @@ Class Post extends React.Component {
   }
 }
 ```
---> the code that looks like HTML is jsx (easier way to write JS to be put in the browser)
+- the code that looks like HTML is jsx (easier way to write JS to be put in the browser)
 
 ## Installing Node.js and React Developer Tools
 
 ```
 npx create-react-app .
 ```
---> the 'dot' means you want to generate in the folder you are in
---> in package.json, you have three dependencies: react (the library itself), react-dom (loading components in the browser) and react-scripts (dev server that enables to compile the application, run tests)
----> in the same file in scripts: start (starts dev server), build (compiles the code into something browser can read - before deploying, you run npm run build), tests (for tests), eject (if you want to eject and do the Webpack file yourself)
---> in public/index.html: everything runs from here - it is a single page app.
----> the <div> in this file the 'root' is the output for all the react stuff we build. It is basically the entire application!
----> if using bootstrap cdn, needs to be in this file inside the <head>
---> in src/index.js: entry point to react, on the top, we import the things needed
+- the 'dot' means you want to generate in the folder you are in
+- in package.json, you have three dependencies: react (the library itself), react-dom (loading components in the browser) and react-scripts (dev server that enables to compile the application, run tests)
+-- in the same file in scripts: start (starts dev server), build (compiles the code into something browser can read - before deploying, you run npm run build), tests (for tests), eject (if you want to eject and do the Webpack file yourself)
+- in public/index.html: everything runs from here - it is a single page app.
+-- the <div> in this file the 'root' is the output for all the react stuff we build. It is basically the entire application!
+-- if using bootstrap cdn, needs to be in this file inside the <head>
+- in src/index.js: entry point to react, on the top, we import the things needed
 ```
 ReactDOM.render(<App />, document.getElementById('root'));
 ```
----> the 'app component' that is being loaded is App.js
+- the 'app component' that is being loaded is App.js
 
 ## npm start
 
@@ -162,7 +162,7 @@ import TodoItem from './TodoItem';
 
 ## TodoItem.js
 
-- pass the prop in a <p> inside the <div>
+- pass the prop in a p inside the div
 ```
 <p>{ this.pros.todo.title }</p>
 ```
