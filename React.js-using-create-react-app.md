@@ -2,7 +2,7 @@
 
 - Code written in React is run by the client
 - Is the V in MVC
-- Components can have a state: how components renders and behaves
+- Components can have a state: how components render and behave
 - Events can dynamically update the state
 - Application Level State: to be shared with multiple components using an external state manager or React context API
 
@@ -150,7 +150,7 @@ return this.props.todos.map((todo) => (
 - generate a component with rce tab inside your file
 - it creates the structure for the component
 
-## Todo.js
+## Todos.js
 
 - import the TodoItem
 - replace the h3 with because we want the todo item to be displayed:
@@ -169,7 +169,7 @@ import TodoItem from './TodoItem';
 - in the console, you will see a warning that says there needs to be a key 
 - so we need to pass this key 
 
-## Todo.js
+## Todos.js
 
 - pass the key like so:
 
@@ -240,22 +240,22 @@ getStyle = () => {
 - if this prop is completed (set to true), line-through the todo, otherwise, don't change the todo
 - now we can add a checkbox to each todo inside p with an event:
 ```
-  <input type='checkbox' onChange={ this.props.markComplete } /> {' '} // this here is just a space between the checkbox and text 
+  <input type='checkbox' onChange={ this.props.toggleComplete } /> {' '} // this here is just a space between the checkbox and text 
 ```
-- type is checkbox and when the user marks it as complete, the method markComplete is called and changes the todo
-- the method actually has to be called in our main App.js because out state is in there, and that's why we are passing a .props to the event
+- type is checkbox and when the user marks it as complete, the method toggleComplete is called and changes the todo
+- the method actually has to be called in our main App.js because our state is in there, and that's why we are passing a .props to the event
 
-## Todo.js
+## Todos.js
 
-- pass a .props.markComplete inside the TodoItem tag:
+- pass a .props.toggleComplete inside the TodoItem tag:
 ```
-<TodoItem key={ todo.id } todo={ todo } markComplete = { this.props.markComplete } />
+<TodoItem key={ todo.id } todo={ todo } toggleComplete = { this.props.toggleComplete } />
 ```
-- and attach markComplete to the Todos in App.js
+- and attach toggleComplete to the Todos in App.js
 
 ## App.js
 ```
-<Todos todos={ this.state.todos } markComplete={ this.markComplete }/>
+<Todos todos={ this.state.todos } toggleComplete={ this.toggleComplete }/>
 ```
 - note that here we don't need the props as the state is declared in this class
 - now we need to be able to change the completed status of each todo to be able to see the line-through
@@ -263,7 +263,7 @@ getStyle = () => {
 ## TodoItem.js
 - implement the bind function to bind the id to the todo - to be able to know which todo was complete
 ```
-  <input type='checkbox' onChange={ this.props.markComplete.bind
+  <input type='checkbox' onChange={ this.props.toggleComplete.bind
   (this, this.props.todo.id) } /> {' '} 
   { this.props.todo.title }
 
@@ -275,17 +275,17 @@ render()
   const { id, title } = this.props.todo;
 
 ...
-<input type='checkbox' onChange={ this.props.markComplete.bind
+<input type='checkbox' onChange={ this.props.toggleComplete.bind
   (this, id) } /> {' '} 
   { title }
 ```
-- now we need to implement the markComplete method in App.js
+- now we need to implement the toggleComplete method in App.js
 
 ## App.js
 - above render() we will setState:
 
 ```
-markComplete = (id) => {
+toggleComplete = (id) => {
   this.setState({ todos: this.state.todos.map(todo => {
     if(todo.id === id) {
       todo.completed = !todo.completed
@@ -298,6 +298,174 @@ markComplete = (id) => {
 - we need to match the id passed in the method
 - if the id of the todo matches the id passed in the method, todo.completed should be the opposite status of the actual todo (toggle)
 - we don't want to hardcode the true statement otherwise it will be true forever
-- check on react console to see how dynamically it changes from true to false :)
+- check on react console to see how dynamically it changes from true to false :) 
+- now we want to be able to delete a todo
 
+## TodoItem.js
 
+- to delete a todo, we can add a button like so underneath the { title }:
+
+```
+<button style={btnStyle}>x</button>
+```
+- and before export:
+```
+const btnStyle = {
+  background: '#fff000',
+  color: '#fff',
+  border: 'none',
+  padding: '5px 9px',
+  borderRadius: '50%',
+  cursor: 'pointer',
+  float: 'right' 
+}
+```
+- we need to add an event to the button, so when clicked, it does something (delete, in this case)
+
+```
+<button onClick={ this.props.delTodo.bind(this, id) } style={btnStyle}>x</button>
+```
+- we need to pass it to the Todo.js and App.js
+
+## Todos.js
+- after the toggleComplete method
+```
+delTodo={ this.props.delTodo } 
+```
+## App.js
+- same thing without props
+```
+delTodo={ this.delTodo } 
+```
+- and before render():
+```
+delTodo = (id) => {
+  this.setState({ todos: [...this.state.todos.filter(todo => todo.id !==id)] });
+}
+```
+- ... is spread operator do copy everything that is inside todos, then filter the todos where id is not equal to the id that is passed in the delTodo method
+
+## components/layout/Header.js to style header
+
+- create the folder layout and the Header.js file
+- Header.js will be a function based component instead of a class based as the other ones
+- rfc tab to create the skeleton
+- a function component is basically one return, so no need to render as its functionality is indeed to render
+```
+import React from 'react';
+
+function Header() {
+  return (
+    <header>
+      <h1>Todo List</h1>
+    </header>
+  )
+}
+
+export default Header;
+```
+- and bring that into App.js
+
+## App.js
+- underneath import React
+```
+import Header from './components/layout/Header';
+```
+- and inside render, above Todos tag
+```
+<Header />
+```
+## Header.js
+- add styling
+```
+import React from 'react';
+
+function Header() {
+  return (
+    <header style={ headerStyle }>
+      <h1>Todo List</h1>
+    </header>
+  )
+}
+
+const headerStyle = {
+  background: '#333',
+  color: '#fff',
+  textAlign: 'center',
+  padding: '10px',
+}
+
+export default Header;
+```
+- header style assigns a variable headerStyle
+
+## components/AddTodo.js
+
+- create the file above inside components to create the functionality of adding todos
+- it will be a class based component, so use rce tab
+```
+import React, { Component } from 'react';
+
+export class AddTodo extends Component {
+  render() {
+    return (
+      <form style={{ display: 'flex' }}>
+        <input 
+          type='text 
+          name='title' 
+          placeholder='Add todo...'
+          style={{ flex: '10', padding: '5px' }}
+        /> 
+        <input 
+          type='submit' 
+          value='Submit'
+          className='btn'
+          style={{ flex: '1' }}
+        />
+      </form>
+    )
+  }
+}
+
+export default AddTodo;
+```
+- import this file in App.js
+
+## App.js
+
+```
+import AddTodo from './components/AddTodo';
+```
+- in render(), between Header and Todos:
+```
+<AddTodo />
+```
+- and wrap Header, AddTodo and Todos in a container underneath the div className App
+```
+<div className='container'>
+  <Header />
+...blabla
+</div>
+```
+
+## App.css
+- format your div container here
+```
+.container {
+  padding: 0 1rem;
+}
+.btn {
+  display: inline-block;
+  border: none;
+  background:grey;
+  color: white;
+  padding: 7px, 20px;
+  cursor: pointer;
+}
+.btn:hover {
+  color: #666;
+}
+```
+- now we need to add the field for the form, which usually will be a state for the component
+
+# AddTodo.js
