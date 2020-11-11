@@ -238,8 +238,66 @@ getStyle = () => {
 }
 ```
 - if this prop is completed (set to true), line-through the todo, otherwise, don't change the todo
-- now we can add a checkbox to each todo
+- now we can add a checkbox to each todo inside p with an event:
 ```
+  <input type='checkbox' onChange={ this.props.markComplete } /> {' '} // this here is just a space between the checkbox and text 
+```
+- type is checkbox and when the user marks it as complete, the method markComplete is called and changes the todo
+- the method actually has to be called in our main App.js because out state is in there, and that's why we are passing a .props to the event
+
+## Todo.js
+
+- pass a .props.markComplete inside the TodoItem tag:
+```
+<TodoItem key={ todo.id } todo={ todo } markComplete = { this.props.markComplete } />
+```
+- and attach markComplete to the Todos in App.js
+
+## App.js
+```
+<Todos todos={ this.state.todos } markComplete={ this.markComplete }/>
+```
+- note that here we don't need the props as the state is declared in this class
+- now we need to be able to change the completed status of each todo to be able to see the line-through
+
+## TodoItem.js
+- implement the bind function to bind the id to the todo - to be able to know which todo was complete
+```
+  <input type='checkbox' onChange={ this.props.markComplete.bind
+  (this, this.props.todo.id) } /> {' '} 
+  { this.props.todo.title }
 
 ```
+- HOWEVER, it is annoying to always pass the this.props.todo, so we wrap it in a const (destructuring):
+
+```
+render()
+  const { id, title } = this.props.todo;
+
+...
+<input type='checkbox' onChange={ this.props.markComplete.bind
+  (this, id) } /> {' '} 
+  { title }
+```
+- now we need to implement the markComplete method in App.js
+
+## App.js
+- above render() we will setState:
+
+```
+markComplete = (id) => {
+  this.setState({ todos: this.state.todos.map(todo => {
+    if(todo.id === id) {
+      todo.completed = !todo.completed
+    } 
+    return todo;
+ }) });
+}
+```
+- state is an object and we want to look at it as a whole, we want to change something within todos
+- we need to match the id passed in the method
+- if the id of the todo matches the id passed in the method, todo.completed should be the opposite status of the actual todo (toggle)
+- we don't want to hardcode the true statement otherwise it will be true forever
+- check on react console to see how dynamically it changes from true to false :)
+
 
