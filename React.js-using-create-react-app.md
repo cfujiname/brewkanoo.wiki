@@ -1,0 +1,153 @@
+# React.js
+
+- Code written in React is run by the client
+- Is the V in MVC
+- Components can have a state: how components renders and behaves
+- Events can dynamically update the state
+- Application Level State: to be shared with multiple components using an external state manager or React context API
+
+## Create-react-app
+
+- CLI tool
+- Uses Webpack
+- Dev server and hot reload
+- If you run npm run build: compiles the code to something browser can read
+
+## Components
+
+Example:
+```
+Class Post extends React.Component {
+  state = {
+  title: "Post 1",
+  body: "This is my post"
+  }
+
+  render() {
+    return (
+      <div>
+        <h3>{ this.state.title }</h3>
+        <p>{ this.state.body }</p>
+      </div>
+    )
+  }
+}
+```
+--> the code that looks like HTML is jsx (easier way to write JS to be put in the browser)
+
+## Installing Node.js and React Developer Tools
+
+```
+npx create-react-app .
+```
+--> the 'dot' means you want to generate in the folder you are in
+--> in package.json, you have three dependencies: react (the library itself), react-dom (loading components in the browser) and react-scripts (dev server that enables to compile the application, run tests)
+---> in the same file in scripts: start (starts dev server), build (compiles the code into something browser can read - before deploying, you run npm run build), tests (for tests), eject (if you want to eject and do the Webpack file yourself)
+--> in public/index.html: everything runs from here - it is a single page app.
+---> the <div> in this file the 'root' is the output for all the react stuff we build. It is basically the entire application!
+---> if using bootstrap cdn, needs to be in this file inside the <head>
+--> in src/index.js: entry point to react, on the top, we import the things needed
+```
+ReactDOM.render(<App />, document.getElementById('root'));
+```
+---> the 'app component' that is being loaded is App.js
+
+## npm start
+
+- this runs the server - take a look at your page, it still has the React main page showing
+- delete the files you don't need in your project: 
+-- index.css and where it is importing
+-- logo.svg and where it is importing
+-> App.js
+- to customize, keep the the main <div> and delete what is inside it
+- create a <h1> and insert the name of your app
+-> App.css
+- you can customize your css here
+
+## src/components
+
+- create a folder inside src called components
+- inside the components folder, create a file that is the name of the component you want to work on, ex: Todos.js (capilatised as per convention)
+- copy and paste what is inside App.js and delete unnecessary lines like import App.css
+- change the name of the class to the same name of the file as well as the export
+- change the <h1> to the name of the component
+- delete className in the div and leave as a plain <div>
+- back to App.js, import the component you created like so, underneath the import React:
+```
+import Todos from './components/Todos';
+```
+- to embed this component in the main App.js, create (with the space before slash) and place inside main div:
+```
+<div className='App'>
+  <Todos />
+</div>
+```
+* note: different components have their own state, sometimes this state needs to be accessed by other components
+* for this, your component state that will feed the other components needs to be in the main App components
+* you need to add the state in the main class like so, using JS object:
+```
+class App extends Component {
+  state = {
+    todos = [
+      {
+        id: 1,
+        title: 'Clean floor',
+        completed: false
+      },
+      {
+        id: 2,
+        title: 'Clean fridge',
+        completed: false
+      },
+      {
+        id: 3,
+        title: 'Clean window',
+        completed: false
+      }
+    ]
+  }
+}
+```
+
+- if using a database, the id will be the database id you set up
+- to test how the state behaves, go underneath render:
+```
+render() {
+  console.log(this.state.todos)
+...code ommited for brevity...
+}
+```
+- open the console on the browser and see the todos / or use the react tools and you can also see the state
+- delete the console.log 
+- to pass to the web app main page, you need to pass the state inside the <Todos /> like so:
+```
+<Todos todos={ this.state.todos }/>
+```
+--> here, we are taking the todos in the state and passing to the Todos component as a prop
+--> to access this within the component, go back to Todos.js
+--> check the props by console.log(this.props.todos) after the render(), so you can see what happens in the React console, then delete it
+--> .props access the state from App.js
+
+## Todos.js
+
+- we now need to loop through the array of todos to output the actual title or text or what we want 
+- use the map function to do it:
+```
+return this.props.todos.map((todo) => (
+  <h3>{ todo.title )</h3>
+));
+```
+- for each todo object, we want to return a property in jsx (what we display in the browser, in this case, <h3>)
+- in this case, for each todo onbject, we want to print out the title property
+- but that is not enough for the project (we don't want tjust the title), so we want to create a new component to be shown
+
+## /components/TodoItem.js
+
+- create the file above inside components
+- install in VS Code the ES7 React/Redux/GraphQL/React-Native-snippets to help quickly generate components
+- generate a component with rce tab inside your file
+- it creates the structure for the component
+
+
+
+
