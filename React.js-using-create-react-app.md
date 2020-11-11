@@ -59,9 +59,11 @@ ReactDOM.render(<App />, document.getElementById('root'));
 -- index.css and where it is importing
 -- logo.svg and where it is importing
 -> App.js
+
 - to customize, keep the main div and delete what is inside it
 - create a h1 and insert the name of your app
 -> App.css
+
 - you can customize your css here
 
 ## src/components
@@ -123,10 +125,10 @@ render() {
 ```
 <Todos todos={ this.state.todos }/>
 ```
---> here, we are taking the todos in the state and passing to the Todos component as a prop
---> to access this within the component, go back to Todos.js
---> check the props by console.log(this.props.todos) after the render(), so you can see what happens in the React console, then delete it
---> .props access the state from App.js
+- here, we are taking the todos in the state and passing to the Todos component as a prop
+- to access this within the component, go back to Todos.js
+- check the props by console.log(this.props.todos) after the render(), so you can see what happens in the React console, then delete it
+- .props access the state from App.js
 
 ## Todos.js
 
@@ -137,9 +139,9 @@ return this.props.todos.map((todo) => (
   <h3>{ todo.title )</h3>
 ));
 ```
-- for each todo object, we want to return a property in jsx (what we display in the browser, in this case, <h3>)
-- in this case, for each todo onbject, we want to print out the title property
-- but that is not enough for the project (we don't want tjust the title), so we want to create a new component to be shown
+- for each todo object, we want to return a property in jsx (what we display in the browser, in this case, h3)
+- in this case, for each todo object, we want to print out the title property
+- but that is not enough for the project (we don't want just the title), so we want to create a new component to be shown
 
 ## /components/TodoItem.js
 
@@ -151,7 +153,7 @@ return this.props.todos.map((todo) => (
 ## Todo.js
 
 - import the TodoItem
-- replace the <h3> with because we want the todo item to be displayed:
+- replace the h3 with because we want the todo item to be displayed:
 ```
 import TodoItem from './TodoItem';
 ...
