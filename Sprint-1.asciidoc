@@ -1,4 +1,4 @@
-Day 1.
+* Day 1.
 We used a boilerplate to set up our project using React, Express and TypeScript. After some frustration we decided to concentrate on the React frontend first and add the other components one at a time when needed. The project was setup again, this time using Create-React-App.
-Day 2.
+* Day 2.
 Time was spent doing more planning and agreeing what the final product would look like. We then paired with one team concentrating on a sliding menu and the other on the walk-though functionality. By the end of the day the basic MVP had been achieved. 
